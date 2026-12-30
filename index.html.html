@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atelier Hide – Handmade Leather Goods</title>
+<meta name="claude:search" content="Charme Barzin storefront for handmade leather goods: bags, belts, wallets, shoes, watch straps and desk pieces. Soft oat, sage and caramel palette, illustrated placeholder products, scroll animation, category filter and simple cart. Similar in feel to Apple product pages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#f5efe7;--bg2:#ece3d8;--card:#fbf8f3;--ink:#3b3029;--mute:#7d7066;--btn:#8a5d3b;--btnink:#fff;--line:rgba(59,48,41,.2);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#24211e;--bg2:#2c2825;--card:#332f2b;--ink:#efe8df;--mute:#a89d92;--btn:#d1ad88;--btnink:#2a211a;--line:rgba(239,232,223,.22);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#24211e;--bg2:#2c2825;--card:#332f2b;--ink:#efe8df;--mute:#a89d92;--btn:#d1ad88;--btnink:#2a211a;--line:rgba(239,232,223,.22);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Jost,system-ui,sans-serif}
+h1,h2,h3{font-weight:300;line-height:1.08;margin:0;letter-spacing:-.01em}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:500;letter-spacing:.2em;text-decoration:none}.logo svg{width:40px;height:40px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.logo:hover svg{transform:rotate(-12deg) scale(1.08)}
+nav .links{display:flex;gap:26px;align-items:center}nav .links a{text-decoration:none;color:var(--mute);font-size:15px}nav .links a:hover{color:var(--ink)}
+.cart,.btn{background:var(--btn);color:var(--btnink);border:0;border-radius:99px;padding:9px 18px;font-weight:500;text-decoration:none}
+.cart{padding:8px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.hero{padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,80px)}
+.hero p{max-width:34ch;margin:20px 0 30px;color:var(--mute);font-size:19px}
+.btn{display:inline-block;padding:13px 28px;transition:transform .2s}.btn:hover{transform:scale(1.04)}
+.ghost{background:none;color:var(--ink);border:1px solid var(--line);margin-left:10px}
+.duo{position:relative;height:min(60vw,520px)}
+.duo .slot{position:absolute;border-radius:28px}
+.duo .a{inset:0 22% 0 0}.duo .b{width:42%;height:48%;right:0;bottom:0;border:6px solid var(--bg);border-radius:24px}
+.slot{position:relative;display:grid;place-items:center;overflow:hidden;border:0;padding:0;width:100%;height:100%;background:var(--t)}
+.slot svg{width:80%;height:80%}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.08) contrast(1.06) saturate(1.05)}
+.slot::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);transition:transform .8s}
+.slot:hover::after{transform:translateX(100%)}
+.feature{padding:100px 0;background:var(--bg2)}
+.feature h2{font-size:clamp(32px,5.4vw,60px);text-align:center;margin-bottom:12px}
+.feature>.wrap>p{text-align:center;color:var(--mute);margin:0 0 44px}
+.stage{height:min(66vw,540px);border-radius:32px;overflow:hidden;transform:scale(var(--s,.84));transition:transform .15s linear}
+.shop{padding:100px 0}
+.shop h2{font-size:clamp(30px,5vw,54px);margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.chip{background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 18px;transition:background .2s}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:var(--card);border-radius:22px;padding:10px 10px 14px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line);transition:transform .25s}
+.card:hover{transform:translateY(-6px)}
+.card .slot{aspect-ratio:4/5;height:auto;border-radius:16px}
+.card h3{font-size:22px;font-weight:400;margin:14px 8px 2px}
+.card p{margin:0 8px;color:var(--mute);font-size:15px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin:14px 8px 0}
+.row button{background:none;border:1px solid var(--btn);color:var(--ink);border-radius:99px;padding:6px 16px}
+.row button:hover{background:var(--btn);color:var(--btnink)}
+.craft{padding:100px 0;background:var(--bg2)}
+.craft h2{font-size:clamp(30px,5vw,54px);margin-bottom:40px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;counter-reset:s}
+.steps div{counter-increment:s;border-top:1px dashed var(--mute);padding-top:18px}
+.steps div::before{content:counter(s);font-size:40px;font-weight:300;color:var(--btn)}
+.steps h3{font-size:24px;font-weight:400;margin:6px 0}.steps p{color:var(--mute);margin:0}
+footer{padding:60px 0;text-align:center;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--btn);color:var(--btnink);padding:12px 22px;border-radius:99px;font-weight:500;transition:transform .35s;z-index:40}
+.toast.on{transform:translate(-50%,0)}
+.veil{position:fixed;inset:0;background:rgba(30,24,18,.45);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:50;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.veil.on{opacity:1;visibility:visible}
+.panel{background:var(--card);border-radius:28px;max-width:860px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;transform:translateY(24px) scale(.88);transition:transform .55s cubic-bezier(.2,.9,.25,1.08)}
+.veil.on .panel{transform:none}
+.panel .slot{height:100%;min-height:360px;border-radius:0}
+.info{padding:32px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.info h3{font-size:34px}.info p{margin:0;color:var(--mute)}.info ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.sw{display:flex;gap:12px}.sw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);outline:1px solid var(--line);transition:transform .25s}
+.sw button[aria-pressed=true]{outline:2px solid var(--btn);transform:scale(1.15)}
+.mini{background:none;border:1px solid var(--line);border-radius:99px;padding:3px 14px;color:var(--ink)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--card);z-index:60;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px;display:flex;flex-direction:column;gap:14px;overflow:auto;align-items:flex-start;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+.drawer.on{transform:none}.drawer h3{font-size:30px}
+.li{display:flex;justify-content:space-between;gap:12px;width:100%;border-bottom:1px solid var(--line);padding-bottom:8px}
+@keyframes bump{40%{transform:scale(1.22)}}.bump{animation:bump .4s}
+.vals{padding:20px 0 90px}.vals .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}.vals h3{font-size:24px;font-weight:400;margin-bottom:6px}.vals p{color:var(--mute);margin:0}
+.custom{padding:100px 0;text-align:center}.custom h2{font-size:clamp(30px,5vw,54px);margin-bottom:12px}.custom p{color:var(--mute);margin:0 0 28px}
+.hero{position:relative;isolation:isolate}.hero::before{content:"";position:absolute;width:560px;height:560px;right:-140px;top:-100px;background:radial-gradient(circle,color-mix(in srgb,var(--btn) 24%,transparent),transparent 65%);z-index:-1}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;white-space:nowrap}.mq div{display:inline-block;animation:mq 34s linear infinite;font-size:22px;font-weight:300;color:var(--mute)}.mq span{margin:0 26px}@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}.card{animation:up .6s backwards}
+.ic svg{width:20px;height:20px;display:block}nav .links a.ic{display:inline-flex}
+.contact{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:22px}.contact a{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:16px;transition:transform .25s,background .25s}.contact a:hover{transform:translateY(-3px);background:var(--btn);color:var(--btnink)}.contact svg{width:22px;height:22px}footer p{margin:0}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25a05a;color:#fff;display:grid;place-items:center;z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s}.fab:hover{transform:scale(1.1) rotate(-6deg)}.fab svg{width:28px;height:28px}
+@media(max-width:820px){.panel{grid-template-columns:1fr}.panel .slot{min-height:260px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.duo{height:70vw}}
+@media(max-width:640px){nav .links a{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.stage{transform:none}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#top" aria-label="Charme Barzin home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 7C15 3 19 6 23 5C28 4 32 7 34 12C36 16 33 18 34 23C35 29 31 35 26 34C23 34 22 37 18 36C14 35 14 32 10 31C5 30 6 25 7 21C8 17 6 11 11 7Z" fill="var(--btn)"/><ellipse cx="17" cy="14" rx="4.5" ry="3.5" fill="var(--bg)" opacity=".85"/><ellipse cx="27" cy="22" rx="5" ry="4" fill="var(--bg)" opacity=".85"/><ellipse cx="15" cy="27" rx="3" ry="2.4" fill="var(--bg)" opacity=".85"/></svg>CHARME BARZIN</a><div class="links"><a href="#shop">Shop</a><a href="#craft">Craft</a><a class="ic" href="https://wa.me/989149902804" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm-3 3.5c-.3 0-.6.3-.8.6-.5.8-.4 2 .6 3.4 1.2 1.7 2.8 3 4.7 3.5.9.2 1.7 0 2.1-.7l.2-.7-1.8-.9-.6.6c-.8-.3-2-1.2-2.4-2l.5-.6-.8-1.9c-.1-.2-.3-.3-.5-.3H9z"/></svg></a><a class="ic" href="https://instagram.com/charm_barzin" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><button class="cart" id="cart" aria-label="Cart">Cart (0)</button></div></nav>
+<header class="hero" id="top"><div class="wrap">
+<div><h1>Made by hand. Made to last.</h1><p>Bags, belts, wallets and more, cut and stitched from full-grain leather.</p><a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#craft">See how it’s made</a></div>
+<div class="duo" id="duo"></div>
+</div></header>
+<div class="mq" aria-hidden="true"><div><span>Bags</span>·<span>Wallets</span>·<span>Belts</span>·<span>Footwear</span>·<span>Watch straps</span>·<span>Home and desk</span>·<span>Accessories</span>·<span>Bags</span>·<span>Wallets</span>·<span>Belts</span>·<span>Footwear</span>·<span>Watch straps</span>·<span>Home and desk</span>·<span>Accessories</span>·</div></div>
+<section class="feature"><div class="wrap"><h2>The Weekender</h2><p>Full-grain leather, brass hardware, room for three days.</p><div class="stage" id="stage"></div></div></section>
+<section class="shop" id="shop"><div class="wrap"><h2>Everything we make from leather</h2><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div></section>
+<section class="vals"><div class="wrap"><div><h3>Full-grain cow leather</h3><p>Every piece starts with a whole hide, not scraps.</p></div><div><h3>Stitched by hand</h3><p>Two needles, waxed thread, no shortcuts.</p></div><div><h3>Repaired for life</h3><p>Send it back and we restore it.</p></div></div></section>
+<section class="craft" id="craft"><div class="wrap"><h2>How each piece is made</h2><div class="steps"><div><h3>Choose the hide</h3><p>Full-grain, vegetable-tanned leather, picked by hand for grain and thickness.</p></div><div><h3>Cut and stitch</h3><p>Patterns are cut by hand and saddle-stitched with waxed thread.</p></div><div><h3>Burnish and finish</h3><p>Edges are sanded and burnished, then the piece is oiled and checked.</p></div></div></div></section>
+<section class="custom"><div class="wrap"><h2>Want something made just for you?</h2><p>Choose the leather, color and size. We’ll make it to order.</p><a class="btn" href="https://wa.me/989149902804?text=Hello%2C%20I%20would%20like%20a%20custom%20leather%20piece">Request a custom piece</a></div></section>
+<footer><div class="wrap"><div class="contact"><a href="https://wa.me/989149902804"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm-3 3.5c-.3 0-.6.3-.8.6-.5.8-.4 2 .6 3.4 1.2 1.7 2.8 3 4.7 3.5.9.2 1.7 0 2.1-.7l.2-.7-1.8-.9-.6.6c-.8-.3-2-1.2-2.4-2l.5-.6-.8-1.9c-.1-.2-.3-.3-.5-.3H9z"/></svg>WhatsApp 0914 990 2804</a><a href="https://instagram.com/charm_barzin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@charm_barzin</a></div><p>Charme Barzin. Handmade leather goods.</p></div></footer>
+<div class="veil" id="veil"><div class="panel" role="dialog" aria-modal="true"></div></div><aside class="drawer" id="drawer" aria-label="Cart"></aside>
+<a class="fab" href="https://wa.me/989149902804" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm-3 3.5c-.3 0-.6.3-.8.6-.5.8-.4 2 .6 3.4 1.2 1.7 2.8 3 4.7 3.5.9.2 1.7 0 2.1-.7l.2-.7-1.8-.9-.6.6c-.8-.3-2-1.2-2.4-2l.5-.6-.8-1.9c-.1-.2-.3-.3-.5-.3H9z"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var P=[
+["Bags","Weekender Duffel","Roomy carry-all with brass hardware.",420],["Bags","Messenger Bag","Fits a 15-inch laptop.",260],["Bags","Tote","Open top, reinforced handles.",210],["Bags","Backpack","Roll-top, padded back.",340],
+["Wallets","Bifold Wallet","Eight card slots, slim profile.",85],["Wallets","Card Holder","Holds four cards and notes.",45],["Wallets","Passport Cover","Fits passport and boarding pass.",60],
+["Belts","Classic Belt","One piece of full-grain leather.",75],["Belts","Braided Belt","Hand-woven, no metal prongs.",90],
+["Footwear","Slip-on Loafers","Stitched leather soles.",280],["Footwear","Sandals","Molded insole, adjustable strap.",120],
+["Watch straps","Watch Strap","Quick-release, 18 to 22 mm.",55],
+["Home and desk","Desk Mat","Large, stitched edges.",95],["Home and desk","Notebook Cover","Refillable A5 cover.",50],["Home and desk","Key Tray","Catches keys and coins.",35],["Home and desk","Coasters (set of 4)","Burnished edges.",30],
+["Accessories","Keychain","Solid brass ring.",18],["Accessories","Gloves","Lined, touchscreen friendly.",110],["Accessories","Phone Case","Wraps and protects.",40],["Accessories","Pet Collar","Adjustable, brass buckle.",38]
+];
+var T={"Bags":"#dde5d8","Wallets":"#efe0d0","Belts":"#dfe6ea","Footwear":"#f0dfdb","Watch straps":"#e7e2ee","Home and desk":"#e8e6d3","Accessories":"#f1e4c9"};
+var D='<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1,#d4a579)"/><stop offset="1" style="stop-color:var(--l2,#a5714a)"/></linearGradient></defs>';
+var S='fill="none" stroke="#f3e3c8" stroke-width="1.6" stroke-dasharray="4 3"';
+var A={
+"Bags":'<path d="M68 96C68 46 132 46 132 96" fill="none" stroke="url(#g)" stroke-width="9"/><rect x="44" y="90" width="112" height="98" rx="14" fill="url(#g)"/><path d="M44 106Q100 156 156 106V92H44Z" fill="#8f5f3c" opacity=".55"/><circle cx="100" cy="138" r="7" fill="#ead6ab"/><rect x="52" y="98" width="96" height="82" rx="10" '+S+'/>',
+"Wallets":'<rect x="58" y="72" width="54" height="26" rx="4" fill="#f7f1e8"/><rect x="38" y="84" width="124" height="92" rx="12" fill="url(#g)"/><path d="M38 128H162" stroke="#8f5f3c" stroke-width="2" opacity=".6"/><rect x="46" y="92" width="108" height="76" rx="8" '+S+'/>',
+"Belts":'<ellipse cx="100" cy="122" rx="62" ry="50" fill="none" stroke="url(#g)" stroke-width="18"/><rect x="86" y="58" width="28" height="26" rx="4" fill="none" stroke="#ead6ab" stroke-width="5"/><ellipse cx="100" cy="122" rx="62" ry="50" fill="none" stroke="#f3e3c8" stroke-width="1.4" stroke-dasharray="4 3"/>',
+"Footwear":'<path d="M28 152C28 112 60 102 92 112L132 128C162 132 176 142 176 160V172H28Z" fill="url(#g)"/><rect x="28" y="172" width="148" height="9" rx="4" fill="#7a4f33"/><path d="M40 162H166" '+S+'/><path d="M96 114L110 126" stroke="#8f5f3c" stroke-width="3"/>',
+"Watch straps":'<rect x="82" y="26" width="36" height="188" rx="10" fill="url(#g)"/><circle cx="100" cy="120" r="34" fill="#f7f1e8" stroke="#d9c08a" stroke-width="6"/><path d="M100 120V100M100 120L114 126" stroke="#6b5646" stroke-width="3" stroke-linecap="round"/><path d="M90 40H110M90 200H110" '+S+'/>',
+"Home and desk":'<rect x="26" y="86" width="148" height="96" rx="10" fill="url(#g)"/><rect x="34" y="94" width="132" height="80" rx="6" '+S+'/><rect x="72" y="102" width="54" height="64" rx="4" fill="#f4eadb"/><path d="M82 118H116M82 128H110" stroke="#c9b79b" stroke-width="2"/>',
+"Accessories":'<circle cx="100" cy="82" r="22" fill="none" stroke="#d9c08a" stroke-width="6"/><rect x="74" y="106" width="52" height="86" rx="14" fill="url(#g)"/><circle cx="100" cy="126" r="6" fill="#f3ece2"/><rect x="80" y="112" width="40" height="74" rx="10" '+S+'/>'
+};
+var U=0;function art(c){var i='g'+(U++);return '<svg viewBox="0 0 200 240" aria-hidden="true">'+D.replace('id="g"','id="'+i+'"')+A[c].replace(/url\(#g\)/g,'url(#'+i+')')+'</svg>'}
+var IMG={};function slot(c,l,k){return '<button class="slot" style="--t:'+T[c]+'" aria-label="'+l+'"'+(k!=null?' data-k="'+k+'"':'')+'>'+(IMG[k]?'<img alt="Product photo" src="'+IMG[k]+'">':'')+art(c)+'</button>'}
+var cats=["All"].concat(Object.keys(T)),cur="All",n=0;
+var chips=document.getElementById("chips"),grid=document.getElementById("grid"),toast=document.getElementById("toast"),cartBtn=document.getElementById("cart");
+document.getElementById("duo").innerHTML=slot("Bags","Add hero photo").replace('class="slot"','class="slot a"')+slot("Wallets","Add second photo").replace('class="slot"','class="slot b"');
+document.getElementById("stage").innerHTML=slot("Bags","Add featured photo");
+function say(t){toast.textContent=t;toast.classList.add("on");clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove("on")},1800)}
+function render(){
+chips.innerHTML=cats.map(function(c){return '<button class="chip" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("");
+grid.innerHTML=P.map(function(p,i){return cur==="All"||p[0]===cur?'<article class="card">'+slot(p[0],"View "+p[1],i)+'<h3>'+p[1]+'</h3><p>'+p[2]+'</p><div class="row"><strong>$'+p[3]+'</strong><button data-add="'+i+'">Add to cart</button></div></article>':''}).join("")}
+document.addEventListener("click",function(e){
+var c=e.target.closest(".chip");if(c){cur=c.dataset.c;render();return}
+var a=e.target.closest("[data-add]");if(a){add(+a.dataset.add);return}
+var s=e.target.closest(".slot");if(s&&s.dataset.k!=null){openQ(+s.dataset.k,e);return}if(s){var f=document.createElement("input");f.type="file";f.accept="image/*";f.onchange=function(){var r=new FileReader();r.onload=function(){var i=s.querySelector("img")||s.insertBefore(document.createElement("img"),s.firstChild);i.alt="Product photo";i.src=r.result};if(f.files[0])r.readAsDataURL(f.files[0])};f.click()}});
+render();
+var cart=[],veil=document.getElementById("veil"),dr=document.getElementById("drawer"),cur2=null,COL=[["Tan","#d4a579","#a5714a"],["Chestnut","#a56a43","#6f4128"],["Black","#4a4440","#1f1c1a"],["Olive","#8d9370","#59603f"]];
+function total(){return cart.reduce(function(s,i){return s+P[i][3]},0)}
+function add(i){cart.push(i);cartBtn.textContent="Cart ("+cart.length+")";cartBtn.classList.remove("bump");void cartBtn.offsetWidth;cartBtn.classList.add("bump");say(P[i][1]+" added to cart")}
+function drawer(){dr.innerHTML='<h3>Your cart</h3>'+(cart.length?cart.map(function(i,j){return '<div class="li"><span>'+P[i][1]+'</span><span>$'+P[i][3]+' <button class="mini" data-rm="'+j+'">Remove</button></span></div>'}).join('')+'<strong>Total $'+total()+'</strong><a class="btn" href="https://wa.me/989149902804?text='+encodeURIComponent('Hello, I would like to order: '+cart.map(function(i){return P[i][1]}).join(', ')+' - total $'+total())+'">Send order on WhatsApp</a>':'<p>Your cart is empty.</p>')+'<button class="mini" data-close>Close</button>'}
+function openQ(k,e){var p=P[k],pn=veil.firstElementChild,r=e.target.closest(".slot").getBoundingClientRect();cur2=k;
+pn.innerHTML='<div class="slot" style="--t:'+T[p[0]]+'">'+(IMG[k]?'<img alt="Product photo" src="'+IMG[k]+'">':'')+art(p[0])+'</div><div class="info"><h3>'+p[1]+'</h3><p>'+p[2]+'</p><ul><li>Full-grain cow leather</li><li>Hand-cut and saddle-stitched</li><li>Free repair and re-oiling</li></ul><div class="sw">'+COL.map(function(c,i){return '<button aria-label="'+c[0]+'" aria-pressed="'+(i===0)+'" data-sw="'+i+'" style="background:linear-gradient(135deg,'+c[1]+','+c[2]+')"></button>'}).join('')+'</div><strong style="font-size:26px">$'+p[3]+'</strong><button class="btn" data-add="'+k+'">Add to cart</button><button class="mini" data-up>Add your photo</button><button class="mini" data-close>Close</button></div>';
+var pr=pn.getBoundingClientRect();pn.style.transformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';veil.classList.add("on")}
+document.addEventListener("click",function(e){var t=e.target;
+if(t.closest("#cart")){drawer();dr.classList.add("on");return}
+var rm=t.closest("[data-rm]");if(rm){cart.splice(+rm.dataset.rm,1);cartBtn.textContent="Cart ("+cart.length+")";drawer();return}
+if(t.closest("[data-close]")||t===veil){veil.classList.remove("on");dr.classList.remove("on");return}
+var w=t.closest("[data-sw]");if(w){var c=COL[+w.dataset.sw],sv=veil.querySelector(".slot svg");sv.style.setProperty("--l1",c[1]);sv.style.setProperty("--l2",c[2]);veil.querySelectorAll("[data-sw]").forEach(function(b){b.setAttribute("aria-pressed",b===w)});return}
+if(t.closest("[data-up]")){var f=document.createElement("input");f.type="file";f.accept="image/*";f.onchange=function(){var r=new FileReader();r.onload=function(){IMG[cur2]=r.result;openQ(cur2,{target:veil.querySelector(".slot")});render()};if(f.files[0])r.readAsDataURL(f.files[0])};f.click()}});
+addEventListener("keydown",function(e){if(e.key==="Escape"){veil.classList.remove("on");dr.classList.remove("on")}});
+var st=document.getElementById("stage");
+function sc(){var r=st.getBoundingClientRect(),h=innerHeight,p=Math.min(1,Math.max(0,(h-r.top)/(h*.8)));st.style.setProperty("--s",(.84+.16*p).toFixed(3))}
+addEventListener("scroll",sc,{passive:true});sc();
+</script>
+</body>
+</html>
